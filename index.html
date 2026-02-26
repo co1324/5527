@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ 2026 전기 놀이터 | 쉽고 재밌는 전기 공부</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap');
+        body { font-family: 'Pretendard', sans-serif; overflow-x: hidden; }
+        
+        /* 놀이터 느낌의 톡톡 튀는 애니메이션 */
+        .playground-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        .playground-card:hover {
+            transform: scale(1.03) rotate(1deg);
+        }
+        
+        /* 아이프레임 전체화면 설정 */
+        .view-container {
+            height: calc(100vh - 64px);
+            display: none;
+        }
+        .view-container.active {
+            display: block;
+        }
+
+        /* 배경 패턴 */
+        .bg-pattern {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* 모바일 터치 최적화 */
+        @media (max-width: 640px) {
+            .card-title { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body class="bg-pattern text-slate-900">
+
+    <!-- 상단 롤리팝 헤더 -->
+    <header class="h-16 bg-white border-b-4 border-yellow-400 flex items-center justify-between px-6 sticky top-0 z-50 shadow-sm">
+        <div class="flex items-center space-x-2 cursor-pointer" onclick="goHome()">
+            <span class="text-2xl">⚡</span>
+            <h1 class="text-xl font-extrabold tracking-tighter text-slate-800">2026 전기 놀이터</h1>
+        </div>
+        
+        <div class="flex items-center">
+            <button onclick="goHome()" id="home-btn" class="hidden px-4 py-1.5 bg-yellow-400 text-yellow-900 font-bold rounded-full text-sm hover:bg-yellow-500 transition-all">
+                나가기 🏠
+            </button>
+            <span id="nav-info" class="text-xs font-bold text-slate-400 ml-3 uppercase">PLAY ZONE</span>
+        </div>
+    </header>
+
+    <!-- 메인 레이아웃 -->
+    <main id="main-content">
+        
+        <!-- 대시보드 화면 -->
+        <div id="dashboard" class="p-5 md:p-10 max-w-5xl mx-auto">
+            <!-- 히어로 섹션 -->
+            <div class="text-center mb-12 mt-4">
+                <span class="inline-block px-4 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm font-bold mb-3">Welcome to 2026 Electric Playground</span>
+                <h2 class="text-3xl md:text-4xl font-black text-slate-900 mb-4 leading-tight">
+                    지루한 전기는 가라!<br>이제 <span class="text-blue-600">놀면서</span> 공부하자!
+                </h2>
+                <p class="text-slate-500 max-w-md mx-auto leading-relaxed">
+                    이 페이지는 지루한 전기를 쉽고 재밌게 학습하기 위해 만든 공간입니다. 아래의 놀이 기구를 클릭해 보세요!
+                </p>
+            </div>
+
+            <!-- 놀이 기구 선택 (카드 그리드) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                
+                <!-- 콘텐츠 1 -->
+                <div onclick="loadApp('https://co1324.github.io/5522/', '직급별 단톡방')" 
+                     class="playground-card bg-white border-4 border-blue-500 rounded-3xl p-6 shadow-[8px_8px_0px_0px_rgba(59,130,246,1)]">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-2xl">💬</div>
+                        <span class="text-xs font-black text-blue-500 bg-blue-50 px-2 py-1 rounded">LEVEL 1</span>
+                    </div>
+                    <h3 class="card-title text-xl font-black mb-2">전기기능사 직급별 단톡방</h3>
+                    <p class="text-slate-500 text-sm mb-4">옴의 법칙을 단톡방 대화로 쉽게 이해해보는 시간!</p>
+                    <div class="flex items-center text-blue-600 font-bold text-sm">
+                        입장하기 →
+                    </div>
+                </div>
+
+                <!-- 콘텐츠 2 -->
+                <div onclick="loadApp('https://co1324.github.io/5523/', '전스타그램')" 
+                     class="playground-card bg-white border-4 border-purple-500 rounded-3xl p-6 shadow-[8px_8px_0px_0px_rgba(168,85,247,1)]">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 bg-purple-100 rounded-2xl flex items-center justify-center text-2xl">📸</div>
+                        <span class="text-xs font-black text-purple-500 bg-purple-50 px-2 py-1 rounded">LEVEL 2</span>
+                    </div>
+                    <h3 class="card-title text-xl font-black mb-2">전스타그램</h3>
+                    <p class="text-slate-500 text-sm mb-4">패러데이와 렌츠의 불꽃 튀는 SNS 라이벌전 구경하기!</p>
+                    <div class="flex items-center text-purple-600 font-bold text-sm">
+                        피드보기 →
+                    </div>
+                </div>
+
+                <!-- 콘텐츠 3 -->
+                <div onclick="loadApp('https://co1324.github.io/5524/', '전기일보')" 
+                     class="playground-card bg-white border-4 border-orange-500 rounded-3xl p-6 shadow-[8px_8px_0px_0px_rgba(249,115,22,1)]">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 bg-orange-100 rounded-2xl flex items-center justify-center text-2xl">📰</div>
+                        <span class="text-xs font-black text-orange-500 bg-orange-50 px-2 py-1 rounded">HOT ISSUE</span>
+                    </div>
+                    <h3 class="card-title text-xl font-black mb-2">전기일보 (특보)</h3>
+                    <p class="text-slate-500 text-sm mb-4">지금 가장 뜨거운 전기 소식을 신문 기사로 확인하세요!</p>
+                    <div class="flex items-center text-orange-600 font-bold text-sm">
+                        기사읽기 →
+                    </div>
+                </div>
+
+                <!-- 콘텐츠 4 -->
+                <div onclick="loadApp('https://co1324.github.io/5525/', '용어게임')" 
+                     class="playground-card bg-white border-4 border-emerald-500 rounded-3xl p-6 shadow-[8px_8px_0px_0px_rgba(16,185,129,1)]">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 bg-emerald-100 rounded-2xl flex items-center justify-center text-2xl">🎮</div>
+                        <span class="text-xs font-black text-emerald-500 bg-emerald-50 px-2 py-1 rounded">GAME</span>
+                    </div>
+                    <h3 class="card-title text-xl font-black mb-2">전기 5단계 봉인해제</h3>
+                    <p class="text-slate-500 text-sm mb-4">어려운 용어는 이제 그만! 게임으로 용어 정복 완료!</p>
+                    <div class="flex items-center text-emerald-600 font-bold text-sm">
+                        게임시작 →
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 하단 푸터 (CI 포함) -->
+            <footer class="mt-24 pb-12 border-t border-slate-200 pt-12 text-center">
+                <div class="flex flex-col items-center justify-center mb-6">
+                    <!-- 애드투 CI (SVG 재현) -->
+                    <div class="flex flex-col items-center space-y-1 opacity-80 hover:opacity-100 transition-opacity duration-300">
+                        <div class="flex items-end space-x-1">
+                            <span class="text-4xl font-black tracking-tighter text-slate-700 leading-none" style="font-family: sans-serif;">addto</span>
+                        </div>
+                        <div class="text-[10px] font-bold text-slate-400 tracking-[0.2em] uppercase pl-1">Value Wisdom</div>
+                        <div class="text-xs font-bold text-slate-500 mt-2 bg-slate-100 px-3 py-1 rounded-full">믿고보는 콘텐츠, 애드투</div>
+                    </div>
+                </div>
+                
+                <div class="text-slate-400 text-xs">
+                    <p>© 2026 전기 놀이터. All Rights Reserved.</p>
+                    <p class="mt-1 font-medium">재밌게 놀다 보면 어느새 전기 전문가!</p>
+                </div>
+            </footer>
+        </div>
+
+        <!-- 앱 뷰어 화면 -->
+        <div id="viewer" class="view-container">
+            <iframe id="app-iframe" src="" class="w-full h-full border-none bg-white"></iframe>
+        </div>
+
+    </main>
+
+    <script>
+        const dashboard = document.getElementById('dashboard');
+        const viewer = document.getElementById('viewer');
+        const iframe = document.getElementById('app-iframe');
+        const homeBtn = document.getElementById('home-btn');
+        const navInfo = document.getElementById('nav-info');
+
+        // 콘텐츠 로드
+        function loadApp(url, name) {
+            dashboard.style.display = 'none';
+            viewer.classList.add('active');
+            iframe.src = url;
+            
+            homeBtn.classList.remove('hidden');
+            navInfo.textContent = name;
+            navInfo.className = 'text-xs font-bold text-blue-500 ml-3 bg-blue-50 px-2 py-1 rounded-md';
+            
+            // 상단으로 스크롤 이동
+            window.scrollTo(0, 0);
+        }
+
+        // 홈으로 복귀
+        function goHome() {
+            viewer.classList.remove('active');
+            dashboard.style.display = 'block';
+            iframe.src = '';
+            
+            homeBtn.classList.add('hidden');
+            navInfo.textContent = 'PLAY ZONE';
+            navInfo.className = 'text-xs font-bold text-slate-400 ml-3';
+        }
+    </script>
+</body>
+</html>
